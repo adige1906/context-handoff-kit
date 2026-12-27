@@ -1,0 +1,9 @@
+.handoff/
+.handoff-init-*/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.coverage

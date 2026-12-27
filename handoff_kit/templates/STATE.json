@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "base_revision": 0,
+  "base_digest": null,
+  "project": {
+    "name": "",
+    "goal": "",
+    "entrypoint": "",
+    "architecture": "",
+    "code_ref": "",
+    "source": ""
+  },
+  "requirements": [
+    {"text": "", "source": ""}
+  ],
+  "status": {"text": "", "source": ""},
+  "tasks": [
+    {"text": "", "status": "todo", "source": ""}
+  ],
+  "decisions": [],
+  "changes": [],
+  "verification": [],
+  "unknowns": [],
+  "next": [
+    {"text": "", "source": ""}
+  ]
+}

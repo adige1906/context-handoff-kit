@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "base_revision": 0,
+  "base_digest": null,
+  "project": {
+    "name": "Reading Queue",
+    "goal": "Print each supplied article slug once in first-seen order.",
+    "entrypoint": "main.py",
+    "architecture": "A Python CLI passes arguments to a pure queue function and prints its result.",
+    "source": "Synthetic demo brief",
+    "code_ref": "queue-v1"
+  },
+  "requirements": [
+    {
+      "text": "Keep the first occurrence of each slug and preserve its input order",
+      "source": "Synthetic demo brief"
+    }
+  ],
+  "status": {
+    "text": "Order is intact but duplicate entries remain",
+    "source": "Local queue check"
+  },
+  "tasks": [
+    {
+      "text": "Remove duplicate slugs",
+      "source": "Synthetic demo brief",
+      "status": "doing"
+    },
+    {
+      "text": "Clarify case sensitivity",
+      "source": "Review of the synthetic brief",
+      "status": "blocked"
+    }
+  ],
+  "decisions": [
+    {
+      "text": "Keep queue processing in a pure function",
+      "source": "Demo implementation",
+      "reason": "The CLI can handle formatting separately."
+    }
+  ],
+  "changes": [
+    {
+      "text": "Added a queue command and regression check",
+      "paths": ["main.py", "check_queue.py"],
+      "source": "Demo implementation"
+    }
+  ],
+  "verification": [
+    {
+      "command": "python check_queue.py",
+      "outcome": "fail",
+      "source": "Local subprocess exit 1",
+      "evidence": "FAIL expected sun rain but got sun rain sun",
+      "code_ref": "queue-v1"
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Whether slugs differing only by case should match",
+      "source": "The synthetic brief leaves this unspecified"
+    }
+  ],
+  "next": [
+    {
+      "text": "Keep only the first occurrence and rerun the queue check",
+      "source": "Local queue check"
+    }
+  ]
+}
