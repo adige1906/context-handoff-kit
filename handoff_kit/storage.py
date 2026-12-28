@@ -113,10 +113,14 @@ class Store:
             head = snap
             yield snap
 
-    def current(self, recover=False):
+    def latest(self):
         head = None
         for snap in self.history():
             head = snap
+        return head
+
+    def current(self, recover=False):
+        head = self.latest()
         raw = read(self.draft, MAX_STATE)
         state = validate(decode(raw))
         if recover and head and state == head.state:
@@ -142,17 +146,20 @@ class Store:
                 return head, False
             if recover:
                 raise Problem("No matching interrupted save. Review the draft and checkpoint normally.")
-            snap = build(state)
-            with tempfile.TemporaryDirectory(dir=self.revisions, prefix=".save-") as tmp:
-                stage = Path(tmp) / "new"
-                stage.mkdir()
-                for name, data in snap.files.items():
-                    _write(stage / name, data)
-                if read(self.draft, MAX_STATE) != raw:
-                    raise Problem("Draft changed. Review edits and retry.")
-                stage.rename(self.revisions / f"{snap.revision:06d}")
-            _replace(self.draft, encode(snap.next_draft()), raw)
-            return snap, True
+            return self.save_locked(raw, build(state)), True
+
+    def save_locked(self, raw, snap):
+        """Commit a validated snapshot under the caller's existing writer lock."""
+        with tempfile.TemporaryDirectory(dir=self.revisions, prefix=".save-") as tmp:
+            stage = Path(tmp) / "new"
+            stage.mkdir()
+            for name, data in snap.files.items():
+                _write(stage / name, data)
+            if read(self.draft, MAX_STATE) != raw:
+                raise Problem("Draft changed. Review edits and retry.")
+            stage.rename(self.revisions / f"{snap.revision:06d}")
+        _replace(self.draft, encode(snap.next_draft()), raw)
+        return snap
 
     def export(self):
         with self.lock():

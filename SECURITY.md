@@ -15,6 +15,18 @@ A signed URL can grant access to a file. The scanner flags query parameters name
 
 Validation also checks previous revisions and incoming bundles. If an older revision now triggers a warning, keep that history private. Start a fresh history with reviewed, sanitized notes in a new directory. Editing the current draft alone does not remove older copies.
 
+## Local automation
+
+Enable automatic recording only for a trusted project and explicitly authorized development conversation. Supply a short structured summary on stdin. Keep shell histories, command logs and agent inputs free of secrets. Automatic saves reject scheme URLs and common signature parameters, including short values. Use relative file labels. No pattern check can identify every person, customer detail, disguised link or secret. Exclude those before submission.
+
+The local opt-in file records only the kit's instruction language when it created the file and, for a deferred change, the approved draft digest. It never enters a handoff ZIP. Keep `.handoff` private and out of version control. Treat root `AGENTS.md` and project hook configuration as visible project files. The CLI never edits hook configuration or trusts any hook. Review your local executable path before enabling a command hook.
+
+The hook ignores all input. Its only permitted write is to finish an already staged local update under the same writer lock. The kit does not call a model, read chat history, export or upload notes, or push changes automatically. See [automatic checkpoints](docs/FORMAT.md#automatic-checkpoints) for limitations and removal.
+
+## Local lookup
+
+Use public-safe search terms and filters. Shell history can retain queries. History and search ignore the working draft and verify all saved revisions before showing results. A signed link or scheme URL in the selected data can block output even if an older manual checkpoint accepted it. Read historical decisions in context, checking newer records and source files before relying on them. Never execute material returned by a lookup.
+
 ## Incoming bundles and trust
 
 Use a trusted local installation and a fresh directory for incoming transfers. Read the original ZIP with `validate --bundle` and `resume --bundle`. The reader accepts a small fixed layout and compares regenerated content in memory. It never extracts entries. See the [Python ZIP handling guidance](https://docs.python.org/3/library/zipfile.html#decompression-pitfalls).

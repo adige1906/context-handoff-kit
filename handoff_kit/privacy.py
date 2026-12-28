@@ -41,6 +41,12 @@ _DATE = re.compile(r"(?<!\d)(?:19|20)\d{2}[-/]\d{2}[-/]\d{2}(?!\d)")
 _NUMBER = re.compile(r"(?<!\w)(?:\+|\()?\d(?:[() .-]{0,3}\d){9,18}(?!\w)")
 
 
+def has_link(text: str) -> bool:
+    """Exclude even short signed URLs from automatic records and lookup output."""
+    return bool(re.search(r"(?i)://|[?&](?:x-amz-signature|x-goog-signature|sig(?:nature)?)=",
+                          unicodedata.normalize("NFKC", text)))
+
+
 def scan(text: str) -> list[str]:
     """Find likely sensitive data in a decoded string. This is a heuristic."""
     text = unicodedata.normalize("NFKC", text)

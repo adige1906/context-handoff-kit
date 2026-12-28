@@ -8,6 +8,8 @@ python examples/replay.py
 python -m examples.usage_adapter
 ```
 
+After installing this tree with `python -m pip install .`, run `python examples/auto_replay.py` to exercise the installed CLI and simulated hook calls without a model or account.
+
 Keep runtime dependencies at zero. The entry points are `handoff_kit.cli:main` and `python -m handoff_kit`. Use temporary directories for CLI tests. Add a regression test for each fix and keep both READMEs in sync. Include exact commands, OS, interpreter version and observed results in your change description.
 
 Use invented examples only. Never submit real conversations, personal data, credentials or project archives. See [security guidance](SECURITY.md) for sensitive reports.

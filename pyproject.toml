@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "context-handoff-kit"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "Reviewable, versioned project handoffs for a fresh coding conversation"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,7 +15,7 @@ dependencies = []
 context-handoff = "handoff_kit.cli:main"
 
 [tool.setuptools]
-packages = ["handoff_kit"]
+packages = ["handoff_kit", "handoff_kit.templates"]
 
 [tool.setuptools.package-data]
 handoff_kit = ["templates/*.txt", "templates/*.md", "templates/*.json"]

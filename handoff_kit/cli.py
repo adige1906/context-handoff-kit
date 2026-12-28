@@ -1,10 +1,10 @@
-"""CLI boundary. Machine-readable summaries except for prompts and resume."""
+"""CLI boundary. JSON summaries except for prompts and Markdown views."""
 
 import argparse
 import json
 import sys
 
-from . import __version__
+from . import __version__, automation, history
 from .archive import build
 from .budget import evaluate
 from .model import Problem, template
@@ -43,6 +43,8 @@ def parser():
         cmd.add_argument("--digest", help="pin the expected manifest SHA-256 from a trusted source")
     commands.add_parser("export", help="write a reviewed checkpoint as a deterministic ZIP in .handoff")
     commands.add_parser("log", help="list verified local revisions, even if the draft is incomplete")
+    automation.add_commands(commands)
+    history.add_commands(commands)
     return cli
 
 
@@ -52,6 +54,8 @@ def _summary(snap):
 
 def run(args):
     command = args.command
+    if command == "auto":
+        return automation.run(args)
     if command == "start":
         return template("START.tr.txt" if args.lang == "tr" else "AGENTS.md").rstrip()
     if command in ("budget", "checkpoint"):
@@ -62,6 +66,8 @@ def run(args):
         if command == "budget":
             return budget
     store = Store(args.root)
+    if command in ("history", "search"):
+        return history.run(store, args)
     if command == "init":
         store.init(args.name)
         return {"draft": ".handoff/STATE.json", "next": "Fill the draft, then run checkpoint."}

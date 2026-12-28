@@ -4,7 +4,7 @@
 
 Save a small, reviewable project brief before a coding chat runs out of room. Attach the brief to a fresh chat and paste one continuation prompt. A new assistant can see what changed, which checks ran on which code, what remains uncertain and where to start.
 
-**v0.1.0** · Python 3.10+ · no runtime dependencies · MIT · local files
+**0.2.0.dev0 · development build** · Python 3.10+ · no runtime dependencies · MIT · local files
 
 You or an authorized agent update one JSON draft. The CLI builds four Markdown views, a pair of language-specific prompts and a manifest. A later change to the code reference moves earlier test results under **Stale evidence**. The bundle includes only the selected checkpoint. No source tree, transcript, account, API key, model training or platform memory is required.
 
@@ -20,7 +20,52 @@ python examples/replay.py
 
 The Reading Queue CLI starts with a real duplicate-removal bug. The replay checks the expected failure, saves revision 1, copies only the ZIP to a new folder and recovers the work queue. It then fixes the separately available code, reruns the test and saves revision 2. The first ZIP still reports the original failure. The replay uses temporary directories and no model service.
 
-## Use it in a project
+## Save milestones from an active coding chat
+
+This opt-in workflow requires the **main branch** installation. The v0.1.0 download supports manual checkpoints. Install from this source tree with `python -m pip install .`, then run these commands at the root of the one approved development project. Skip `init` if the project already has a draft.
+
+```sh
+context-handoff init --name "Reading Queue"
+context-handoff auto enable --agents
+context-handoff auto status
+```
+
+`--agents` creates `AGENTS.md` **only if absent**. Omit it for a chat-only setup. To start in an existing conversation, paste the reviewed output of `context-handoff auto instructions`. For a new Codex run, check the [AGENTS.md discovery rules](https://developers.openai.com/codex/guides/agents-md/). An override or instruction size limit can hide the guidance. Give explicit permission in the active development thread with a message like this.
+
+> Use local checkpoints for this project and this conversation only. Reconcile the latest project notes before editing. Save a short update after each decision, meaningful change, test or blocker and before stopping or running low on context. Confirm the revision. Keep notes local and never collect chat history.
+
+The agent needs filesystem and CLI access. It chooses and summarizes milestones. The CLI validates and saves each submitted update. No timer, model API, background chat reader or inferred token count is involved. An interrupted agent can lose facts it has not submitted.
+
+The agent passes a partial JSON summary on stdin to `context-handoff auto record --if-draft SHA` with the current `draft_digest`. First supply project details, status, at least one requirement and a next step. The [merge rules](docs/FORMAT.md#record-a-milestone) preserve prior decisions and test evidence. Manual edits and stale updates require review. Exclude personal data, customer details and links.
+
+Enablement applies to the project. The kit does not identify the chat that invoked the command. Use one authorized writer at a time.
+
+- Run `context-handoff auto status` to see the last saved revision, time, manifest digest and current draft state. Use `context-handoff resume` to continue from a clean checkpoint.
+- For optional Codex hooks, inspect `context-handoff auto hooks` and follow the [setup and safety notes](docs/FORMAT.md#automatic-checkpoints). Only a deliberately deferred update can be saved by a hook.
+- Run `context-handoff auto disable` to turn it off. It preserves notes, checkpoints and existing or edited instruction files. Remove any manually added instructions or hook entries yourself.
+- Test the installed CLI in temporary directories with `python examples/auto_replay.py` from the kit source. It simulates two events and resumes the resulting ZIP in a clean project. Exporting or sharing your own work always requires a separate decision.
+
+## Find a past decision or change
+
+For a history question, start with the small monthly index. Use one non-sensitive search phrase and narrow it by the UTC save day, month, exact project version or affected file. For example, on a project with the demo notes, run the following.
+
+```sh
+context-handoff history --months
+context-handoff search "pure function" --limit 1
+context-handoff search "regression" --ref queue-v1 --path main.py
+context-handoff history --month 2025-01
+context-handoff history --date 2025-01-15 --ref queue-v1
+```
+
+Replace the sample dates with dates in your index. Plain `history` prints the local changelog in checkpoint order, including the UTC save time, ref, status, new changes and decisions, test reports and remaining work. Record the change summary, relative paths, a source such as `main.py:12-18`, previous behavior, new behavior and reason. Use `unknown` for a missing version. [See the input example](docs/FORMAT.md#change-notes-and-lookup).
+
+`search` returns the newest three matching new or amended records by default. `in_latest` indicates whether the same row remains in the latest saved brief. Check later decisions and actual code before treating it as current. Cite the date, ref and source. If there are no matches, use only relevant authorized files or the active conversation and explain any gaps. A ZIP alone does not include local history.
+
+The CLI verifies the whole local chain on each query and returns just the requested results. `python examples/auto_replay.py` compares UTF-8 output bytes for the index plus one result with the full changelog. This measures the text an agent would receive. Token use, subscription limits and disk reads are separate.
+
+**Upgrade an existing project.** From this kit's source run `python -m pip install --upgrade .`. In the approved project root, check `context-handoff auto status`, validate existing completed notes and enable the workflow without reinitializing them. Review the new instructions separately if you already have an agent file. Keep one writer active.
+
+## Manual checkpoints
 
 1. From the kit source directory, install into your preferred Python environment.
 

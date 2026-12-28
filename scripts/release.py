@@ -10,10 +10,12 @@ DIST = ROOT / "dist"
 VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)[1]
 TEMPLATES = (
     "AGENTS.md", "HANDOFF.md", "QUICKSTART.md", "RESUME.txt", "RESUME.tr.txt",
-    "START.tr.txt", "STATE.json",
+    "START.tr.txt", "STATE.json", "AUTO.md", "AUTO.tr.md",
 )
 SOURCES = (
     ".gitattributes", ".github/workflows/test.yml", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
+    "handoff_kit/history.py", "tests/test_history.py",
+    "handoff_kit/automation.py", "tests/test_auto.py", "examples/auto_replay.py",
     "LICENSE", "README.md", "README.tr.md", "SECURITY.md", "docs/ECOSYSTEM.md", "docs/FORMAT.md",
     "examples/demo/README.md", "examples/demo/STATE.json", "examples/demo/main.py",
     "examples/demo/check_queue.py", "examples/replay.py", "examples/usage_adapter.py",

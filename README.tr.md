@@ -4,7 +4,7 @@
 
 Uzun bir yazılım sohbetini kapatmadan önce **ne istediğinizi, kodun nerede kaldığını, hangi sürümde hangi testin çalıştığını ve sıradaki adımı** tek bir pakete kaydedin. Yeni sohbete bu paketi ekleyip aşağıdaki devam komutunu yapıştırın.
 
-**v0.1.0** · Python 3.10 ve üzeri · çalışma zamanı için harici bağımlılık yok · MIT
+**0.2.0.dev0 · geliştirme sürümü** · Python 3.10 ve üzeri · çalışma zamanı için harici bağımlılık yok · MIT
 
 Siz veya yetki verdiğiniz ajan tek bir JSON taslağı güncellersiniz. Araç bu taslaktan dört Markdown özeti, Türkçe ve İngilizce devam komutları ve bir bütünlük kaydı üretir. Kod sürümünü değiştirdiğinizde eski test sonuçları ayrı görünür. İşlem yereldir. Model eğitimi, kalıcı sohbet belleği veya hesap bağlantısı gerektirmez.
 
@@ -20,7 +20,54 @@ python examples/replay.py
 
 Örnek program önce aynı başlığı iki kez yazdırır. İlk testin **FAIL** vermesi beklenir. Betik hatayı ilk revizyona kaydeder ve yalnızca ZIP'i boş bir klasöre taşır. Yeni işlem durumu, görevleri, hata kanıtını, belirsizliği ve sıradaki işi geri okur. Betik daha sonra asıl klasörde kodu düzeltir, testi yeniden çalıştırır ve ikinci revizyonu kaydeder. İlk ZIP hâlâ önceki hatayı gösterir. Tüm işlemler geçici dizinlerde yapılır. Gerçek bir model çağrısı yoktur.
 
-## Kendi projenizde kullanın
+## Etkin geliştirme sohbetinde düzenli kayıt
+
+Bu özellik için **main dalındaki** kaynağı `python -m pip install .` ile kurun. v0.1.0 indirmesi elle kayıt akışını destekler. Aşağıdaki komutları yalnızca yetki verdiğiniz projenin kök dizininde çalıştırın. Zaten bir taslak varsa `init` adımını atlayın.
+
+```sh
+context-handoff init --name "Okuma sırası"
+context-handoff auto enable --agents --lang tr
+context-handoff auto status
+```
+
+`--agents` yalnızca **yoksa** `AGENTS.md` oluşturur. Talimatları sadece sohbete yapıştıracaksanız bu seçeneği atlayın. Açık sohbette `context-handoff auto instructions --lang tr` çıktısını inceleyip yapıştırın. Yeni bir Codex oturumunda [AGENTS.md okuma kurallarını](https://developers.openai.com/codex/guides/agents-md/) kontrol edin. Öncelikli bir dosya veya boyut sınırı talimatların okunmasını engelleyebilir. Etkin geliştirme sohbetinde aşağıdaki gibi açık izin verin.
+
+> Yalnız bu proje ve bu sohbet için yerel kayıt akışını kullan. Önce son notları projeyle karşılaştır. Her karar, önemli değişiklik, test ve engel sonrasında, işi bırakmadan veya bağlam sınırına yaklaşırken yeni bilgileri kısaca kaydet. Kayıt numarasını doğrula. Sohbet geçmişini toplama ve notları dışarı gönderme.
+
+Dosya ve terminal erişimi olan ajan önemli gelişmeleri seçip özetler. CLI, gönderilen özeti doğrular ve kaydeder. Arka planda sohbet okunmaz, zamanlayıcı veya model API’si kullanılmaz, bağlam yüzdesi tahmin edilmez. Ajan durursa henüz göndermediği bilgiler kaybolabilir.
+
+Ajan `auto status` çıktısındaki `draft_digest` değeriyle `context-handoff auto record --if-draft SHA` çalıştırır. Standart girdiden yalnızca yeni bilgileri JSON olarak gönderir. İlk kayıt için proje tanımı, durum, en az bir gereksinim ve sonraki adım gerekir. Aynı görev metni görevin durumunu günceller. Kararlar ve test kanıtları korunur. `next` verilirse öncelik listesinin tamamını değiştirir. Elle düzenlenen veya bu sırada değişen bir taslak inceleme bekler. Kişisel bilgileri, müşteri verilerini ve bağlantıları özete almayın.
+
+Etkinleştirme proje düzeyindedir. Araç sohbet kimliğini okumadığı için hangi konuşmanın komut verdiğini ayırt edemez. Aynı anda yalnızca bir yetkili ajan çalıştırın.
+
+- `context-handoff auto status` ile son revizyonu, kayıt zamanını ve taslağın durumunu görün. Taslak temizse `context-handoff resume --lang tr` ile kaldığınız yerden devam edin.
+- İsteğe bağlı [Codex kancaları](https://developers.openai.com/codex/hooks/) için `context-handoff auto hooks` çıktısını inceleyin. Güvenilen projenin `.codex/hooks.json` dosyasına sadece gösterilen `PreCompact` ve `Stop` girdilerini diğer kuralları koruyarak ekleyin. Proje kökünde Codex’i yeniden başlatın, `/hooks` ile kaynak ve komutları inceleyip güvenilir bulduklarınızı onaylayın. Kanca yalnızca `--defer` ile bekletilen ve değişmeyen özeti kaydeder. Kancalar çalışmazsa `context-handoff auto flush` kullanın.
+- `context-handoff auto disable` otomatik kaydı durdurur. Kayıtları, önceden var olan veya sonradan düzenlenmiş talimatları korur. Elle eklediğiniz kanca ve talimatları ayrıca kaldırın.
+- Kitin kaynak klasöründe `python examples/auto_replay.py` ile kurulu aracı deneyin. Örnek iki kanca olayını taklit eder ve ZIP’i boş bir projede açar. Gerçek çalışmanızın dışa aktarılması ve paylaşılması için ayrı karar gerekir.
+
+## Eski bir karar veya değişikliği bulma
+
+Geçmiş sorusunda önce küçük ay dizinine bakın. Gizli bilgi içermeyen bir ifadeyi arayın. Gerekirse kayıt tarihine, aya, tam sürüme veya etkilenen dosyaya göre daraltın. Örnek projede şu komutları kullanabilirsiniz.
+
+```sh
+context-handoff history --months
+context-handoff search "pure function" --limit 1
+context-handoff search "regression" --ref queue-v1 --path main.py
+context-handoff history --month 2025-01
+context-handoff history --date 2025-01-15 --ref queue-v1
+```
+
+Örnek tarihleri kendi dizininize göre değiştirin. Filtresiz `history` kayıt sırasına göre yerel değişiklik günlüğünü verir. Zaman damgası UTC kayıt anıdır. Her önemli kod değişikliğinde `project.code_ref` alanına gerçek sürümü veya commit’i yazın. Bilmiyorsanız `unknown` kullanın. `changes` öğesine özet (`text`), göreli yollar (`paths`), kaynak (örneğin `main.py:12-18`), önceki davranış (`before`), yeni davranış (`after`) ve gerekçe (`reason`) ekleyin. Yalnızca `auto record` bu ek alanları tek metinde birleştirir. [JSON örneğine bakın](docs/FORMAT.md#change-notes-and-lookup).
+
+`search` büyük ve küçük harf ayrımı yapmadan kayıt alanlarında verilen ifadeyi arar. Varsayılan olarak eklenen veya değişen en yeni üç eşleşmeyi getirir. `--limit` 1–10 arasında olabilir. `--path` yalnızca değişikliklerdeki tam dosya yoluyla eşleşir. `in_latest` aynı öğenin son kayıtlı özette olup olmadığını bildirir. Güncel geçerlilik için daha yeni kararları ve ilgili kodu kontrol edin. Değişen bir kararı kaydederken yeni `decisions` satırıyla birlikte eski kararın tam metnini `supersede_decisions` listesine yazın. Eski karar önceki kayıtta kalır.
+
+Yanıtta tarih, sürüm ve kaynağı belirtin. Sonuç boşsa sadece etkin sohbetin ve izinli proje dosyalarının ilgili bölümlerine dönün. Eksikleri açıkça söyleyin. Eski sohbetlere erişim gerekmez. Tek ZIP yerel revizyon zincirini içermez.
+
+Araç bütünlüğü korumak için yerel zinciri her sorguda doğrular. Ajana yalnızca istenen sonuçları gösterir. `python examples/auto_replay.py` tam günlük ile dizin ve bir eşleşmenin UTF-8 çıktı boyutlarını karşılaştırır. Bu ölçüm diskte okunan veriyi, token tüketimini veya abonelik sınırlarındaki kazancı göstermez.
+
+**Mevcut geliştirme klasöründe güncelleme.** Kitin kaynak dizininde `python -m pip install --upgrade .` çalıştırın. İzin verdiğiniz projenin kökünde `context-handoff auto status` ile durumu inceleyin. Tamamlanmış kayıt varsa `context-handoff validate` ile doğrulayın. Yeniden `init` çalıştırmadan akışı etkinleştirin. Mevcut ajan dosyası varsa yeni talimatları ayrıca gözden geçirin. Aynı anda tek yazıcı kullanın.
+
+## Elle kayıt
 
 1. Kitin kaynak klasöründe tercih ettiğiniz Python ortamına kurun.
 
