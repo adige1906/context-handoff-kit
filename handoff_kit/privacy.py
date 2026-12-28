@@ -24,7 +24,11 @@ _PATTERNS = {
         r"""["']?\s*[:=]\s*(?:["']\s*)?[^\s"',;}\]]"""
         r"|\B--(?:password|token|api-key|secret)\s+\S"
     ),
-    "URL credentials": re.compile(r"(?i)\b[a-z][a-z0-9+.-]{0,31}://[^\s/?#@]+@"),
+    "URL credentials": re.compile(
+        r"(?i)\b[a-z][a-z0-9+.-]{0,31}://[^\s/?#@]+@"
+        # Signed links can grant access on their own. Skip short examples like ?sig=demo.
+        r"|[?&](?:x-amz-signature|x-goog-signature|signature|sig)=[a-z0-9._~%+/=-]{16,}"
+    ),
     "email": re.compile(r"[\w.+%'-]{1,64}@(?:[\w-]+\.)+[\w-]{2,}"),
     "user path": re.compile(
         r"""(?i)(?:\b[a-z]:[\\/]+Users|(?<![\w.-])/(?:home|Users))[\\/]+[^\s\\/"']"""

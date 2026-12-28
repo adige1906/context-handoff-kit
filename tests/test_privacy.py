@@ -35,6 +35,20 @@ class PrivacyTests(unittest.TestCase):
                 self.assertIn("credential assignment", scan(pattern.format("demo")))
         self.assertIn("URL credentials", scan("postgresql://user:" + "demo@local/db"))
 
+    def test_signed_url_parameters(self):
+        base = "https://files.example.invalid/object"
+        for query in (
+            "?X-Amz-Signature=" + "a" * 64,
+            "?download=1&x-goog-signature=" + "b" * 64,
+            "?sv=demo&sig=" + "X" * 12 + "%2B%2F%3D",
+            "?Signature=" + "Y" * 24 + "~_-=#fragment",
+        ):
+            with self.subTest(parameter=query.rsplit("&", 1)[-1].partition("=")[0]):
+                self.assertEqual(scan(base + query), ["URL credentials"])
+        for query in ("?sig=", "?sig=short", "?signature=required", "?designature=" + "a" * 64):
+            self.assertEqual(scan(base + query), [])
+        self.assertEqual(scan("signature=" + "a" * 64), [])
+
     def test_personal_information(self):
         for sample, expected in (
             ("dev+test@example.invalid", "email"),

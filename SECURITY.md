@@ -9,6 +9,12 @@ Use the kit in a trusted, approved local project directory. It reads its own pac
 3. Review for missed secrets and private information. Pattern checks can miss encoded or split values, uncommon tokens, personal names and business-sensitive text. Long numeric IDs can trigger false alarms. Treat the draft, past revisions, ZIP and terminal output as plaintext. Inspect the destination's retention and access settings before any upload.
 4. Protect local permissions and backups. The generated ignore file helps with accidental Git adds. It cannot prevent explicit staging, indexing, sync or access by another local process. Cleaning the latest draft leaves earlier local revisions and previous exports intact. If a secret has been exposed, revoke or rotate it promptly, follow your incident procedure and review affected copies.
 
+### Signed download links
+
+A signed URL can grant access to a file. The scanner flags query parameters named `X-Amz-Signature`, `X-Goog-Signature`, `Signature` or `sig` with at least 16 consecutive signature characters. The check is case-insensitive and runs locally. Shorter or disguised values can still pass. Replace the whole link with a public-safe reference before saving.
+
+Validation also checks previous revisions and incoming bundles. If an older revision now triggers a warning, keep that history private. Start a fresh history with reviewed, sanitized notes in a new directory. Editing the current draft alone does not remove older copies.
+
 ## Incoming bundles and trust
 
 Use a trusted local installation and a fresh directory for incoming transfers. Read the original ZIP with `validate --bundle` and `resume --bundle`. The reader accepts a small fixed layout and compares regenerated content in memory. It never extracts entries. See the [Python ZIP handling guidance](https://docs.python.org/3/library/zipfile.html#decompression-pitfalls).

@@ -141,13 +141,18 @@ class Workflow(unittest.TestCase):
     def test_tainted_draft_blocks_every_output_and_diagnostics_hide_values(self):
         self.call("checkpoint")
         state = self.load()
-        for value in ("sk-" + "X"*30, "ash@example.invalid", "password=demo", "+90 000 000 00 00"):
+        signature = "Z" * 32
+        for value in (
+            "sk-" + "X"*30, "ash@example.invalid", "password=demo", "+90 000 000 00 00",
+            "https://files.example.invalid/object?sv=demo&sig=" + signature,
+        ):
             state["decisions"][0]["reason"] = value
             self.save(state)
             for cmd in ("checkpoint", "validate", "resume", "export"):
                 error = self.call(cmd, expected=1)
                 self.assertIn("Privacy", error)
                 self.assertNotIn(value, error)
+                self.assertNotIn(signature, error)
                 self.assertFalse(self.zip.exists())
 
     def test_only_fixed_files_enter_export_and_notes_are_inert(self):

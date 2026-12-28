@@ -90,6 +90,6 @@ Both counts must describe the same current window. The caller provides them manu
 
 ## Boundaries and development
 
-- The privacy check blocks recognized patterns. Review every field before sharing. Archives are unencrypted. Unverified reports, inaccurate code references and disguised secrets are possible.
+- The privacy check blocks recognized patterns, including common signed download links. Use a public-safe file label in place of a signed URL. Review every field before sharing. Archives are unencrypted. Unverified reports, inaccurate code references and disguised secrets are possible.
 - Use a trusted local folder with one writer. Keep `.handoff` out of version control. Code and test commands in notes are inert.
 - [Why this approach](docs/ECOSYSTEM.md) covers related tools and trade-offs. [Contributing](CONTRIBUTING.md) includes local checks. See [changes](CHANGELOG.md) and [license](LICENSE).

@@ -90,7 +90,7 @@ Her eşik kendi değerinde etkinleşir. İki sayaç da aynı güncel bağlam pen
 
 ## Sınırlar
 
-- Tarayıcı tanıdığı hassas veri kalıplarını engeller. Özel biçimdeki sırları kaçırabilir. ZIP şifresizdir. Paylaşmadan önce her alanı denetleyin.
+- Tarayıcı, yaygın imzalı indirme bağlantıları dahil tanıdığı hassas veri kalıplarını engeller. İmzalı bağlantı yerine paylaşılabilir bir dosya adı kullanın. Tarayıcı özel biçimdeki sırları kaçırabilir. ZIP şifresizdir. Paylaşmadan önce her alanı denetleyin.
 - Test kanıtı yazan kişinin beyanıdır. Kritik kontrolleri yetkili çalışma alanında tekrarlayın. Tek seferde tek kişi veya ajan yazsın. `.handoff` klasörünü sürüm kontrolüne eklemeyin.
 - Çakışma durumunda düzenlemeleri ayrı saklayıp son kaydı `log` ile bulun ve elle birleştirin. Kayıt yarıda kesildiyse ve taslak son kayıtla birebir aynıysa `checkpoint --recover` kullanılabilir.
 - [Ekosistem incelemesi](docs/ECOSYSTEM.md) · [Katkı](CONTRIBUTING.md) · [Sürüm notları](CHANGELOG.md) · [Lisans](LICENSE)
