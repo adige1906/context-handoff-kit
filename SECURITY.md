@@ -15,6 +15,14 @@ A signed URL can grant access to a file. The scanner flags query parameters name
 
 Validation also checks previous revisions and incoming bundles. If an older revision now triggers a warning, keep that history private. Start a fresh history with reviewed, sanitized notes in a new directory. Editing the current draft alone does not remove older copies.
 
+## Trusted local Codex projects
+
+Read the [Codex setup and recovery guide](docs/CODEX.md) before opting in. The installer appends a marked section only to the selected project's `.codex/config.toml` and keeps a separate local marker under `.handoff`. It does not edit the user's global Codex settings or grant hook trust. Check the actual Python on PATH and review every hook before approving it. Hook commands can execute outside the Codex sandbox.
+
+The project-scoped server receives deltas only through a local stdio tool. Its read tool exposes the current project brief to the active client, which may include it in requests to a model provider. Use only a trusted agent and public-safe notes. Keep untrusted input out of developer instructions. The CLI never logs MCP traffic or starts a network service. It cannot control provider retention, client logs or other processes under the same OS account.
+
+An integrity digest detects accidental changes to the private pending file. A malicious writer with local access could change both data and digest. The project binding prevents accidental use from a copied directory. It does not authenticate the identity of the calling process. Stop concurrent writers before setup, recovery or removal.
+
 ## Local automation
 
 Enable automatic recording only for a trusted project and explicitly authorized development conversation. Supply a short structured summary on stdin. Keep shell histories, command logs and agent inputs free of secrets. Automatic saves reject scheme URLs and common signature parameters, including short values. Use relative file labels. No pattern check can identify every person, customer detail, disguised link or secret. Exclude those before submission.

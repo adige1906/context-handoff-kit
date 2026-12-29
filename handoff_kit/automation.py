@@ -202,6 +202,7 @@ class Automation:
             config = self.config()
             if not config:
                 raise Problem("Local automatic checkpoints are disabled.")
+            self.store.check_pending()
             head = self.store.latest()
             raw, state, kind = self.inspect_draft(config, head)
             if expected is not None:

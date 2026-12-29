@@ -4,6 +4,8 @@
 
 Kurulum gerektirmeyen bu paketi yerelde açın. İçindeki dosyaların tümünü yeni sohbete yüklemeniz gerekmez.
 
+`CODEX.tr.md` yerel Codex kurulumunun içerdiği talimatları gösterir. Otomatik akış için CLI ve proje kancaları gerekir.
+
 `AUTO.tr.md` yalnızca CLI ile etkinleştirilmiş projelerdeki ajanlar içindir. Şablon tek başına dosya kaydetmez.
 
 1. **İlk sohbet** için `START.tr.txt` metnini inceleyin ve yapıştırın. Yanına boş `STATE.json` şablonunu ekleyin. Daha basit bir seçenek için `HANDOFF.md` dosyasını ekleyip ajandan aynı alanları bu belge üzerinde güncellemesini isteyin. Tek bir güncel kopya tutun. `EXAMPLE.json` yalnızca kurmaca bir örnektir.
@@ -14,6 +16,8 @@ Kurulum gerektirmeyen bu paketi yerelde açın. İçindeki dosyaların tümünü
 ## English
 
 Unzip locally. Keep one current brief. The example contains invented project data.
+
+`CODEX.md` shows the instructions used by the local Codex integration. It requires the installed CLI and trusted project hooks.
 
 `AUTO.md` is for agents in CLI-enabled projects only. A template alone cannot save files.
 

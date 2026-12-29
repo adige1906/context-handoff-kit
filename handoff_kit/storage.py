@@ -53,8 +53,11 @@ def _replace(path, data, previous=None):
         temp = Path(folder) / "new"
         _write(temp, data)
         if previous is not None:
-            if read(path, MAX_STATE) != previous:
+            # Keep private project configuration private after atomic replacement.
+            info = _metadata(path)
+            if info is None or read(path, MAX_STATE) != previous:
                 raise Problem("Draft changed during checkpoint. Reconcile both versions.")
+            os.chmod(temp, stat.S_IMODE(info.st_mode) & 0o777)
         elif _metadata(path) is not None:
             raise Problem("Refusing to overwrite an existing file.")
         os.replace(temp, path)
@@ -119,7 +122,12 @@ class Store:
             head = snap
         return head
 
+    def check_pending(self):
+        if _metadata(self.home) is not None and _metadata(_directory(self.home) / "CODEX_PENDING.json") is not None:
+            raise Problem("A Codex update is pending. Review context-handoff codex status first.")
+
     def current(self, recover=False):
+        self.check_pending()
         head = self.latest()
         raw = read(self.draft, MAX_STATE)
         state = validate(decode(raw))

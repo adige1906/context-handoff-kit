@@ -4,11 +4,29 @@
 
 Save a small, reviewable project brief before a coding chat runs out of room. Attach the brief to a fresh chat and paste one continuation prompt. A new assistant can see what changed, which checks ran on which code, what remains uncertain and where to start.
 
-**0.2.0.dev0 · development build** · Python 3.10+ · no runtime dependencies · MIT · local files
+**0.2.0.dev1 · development build** · Python 3.10+ · no runtime dependencies · MIT · local files
 
 You or an authorized agent update one JSON draft. The CLI builds four Markdown views, a pair of language-specific prompts and a manifest. A later change to the code reference moves earlier test results under **Stale evidence**. The bundle includes only the selected checkpoint. No source tree, transcript, account, API key, model training or platform memory is required.
 
 For a manual workflow without Python, see the [portable prompts guide](handoff_kit/templates/QUICKSTART.md). The [sample data](examples/demo/STATE.json) is named EXAMPLE.json in the prompts release.
+
+## Set up local Codex once
+
+Use this mode with a trusted project and the **local Codex CLI**. The main agent gets instructions at startup, reads your latest approved brief and submits short updates through two local tools. Hooks turn those updates into checkpoints. You don't have to paste a prompt into every chat or run a save command at each milestone.
+
+1. Install this source in a trusted virtual environment with Python 3.11+ using `python -m pip install --upgrade .`. Keep that environment on the PATH used by Codex. Confirm that `python -I -m handoff_kit --version` works from outside the kit folder.
+2. Open a terminal **at the root of the development project**. Review the [permissions and recovery notes](docs/CODEX.md). Opt in only if you want the main agent to read and maintain sanitized project notes across future local Codex sessions here.
+
+   ```sh
+   context-handoff codex install --name "Reading Queue"
+   codex
+   ```
+
+3. Review the project trust prompt and the seven kit handlers under `/hooks`. Approve only definitions you recognize. Check `/mcp` for `handoff_kit`. Restart local Codex in this directory after trust changes. Existing `AGENTS.md` and `hooks.json` stay untouched. For an initialized project, omit `--name`. Use this integration on its own, without setting up the separate `auto` workflow below.
+
+Work as usual. To check setup or investigate a missing update, run `context-handoff codex status`. Look for `session_start_seen`, a new `latest.revision` after meaningful work and `queued: false`. An unconfirmed edit is a signal to review what was actually recorded. To opt out, run `context-handoff codex uninstall` and restart Codex.
+
+The host may require tool approval or renewed hook trust. The agent still decides what to report. Hooks never read the chat or invent missing decisions. The kit makes no model requests. Tool arguments and results can enter the active model's context. For a reproducible offline trial after installation, run `python examples/codex_replay.py` in the kit source. It simulates the host and agent while running the real local commands.
 
 ## Try the interrupted project
 
@@ -20,7 +38,7 @@ python examples/replay.py
 
 The Reading Queue CLI starts with a real duplicate-removal bug. The replay checks the expected failure, saves revision 1, copies only the ZIP to a new folder and recovers the work queue. It then fixes the separately available code, reruns the test and saves revision 2. The first ZIP still reports the original failure. The replay uses temporary directories and no model service.
 
-## Save milestones from an active coding chat
+## Alternative for other agents and manual control
 
 This opt-in workflow requires the **main branch** installation. The v0.1.0 download supports manual checkpoints. Install from this source tree with `python -m pip install .`, then run these commands at the root of the one approved development project. Skip `init` if the project already has a draft.
 
@@ -63,7 +81,7 @@ Replace the sample dates with dates in your index. Plain `history` prints the lo
 
 The CLI verifies the whole local chain on each query and returns just the requested results. `python examples/auto_replay.py` compares UTF-8 output bytes for the index plus one result with the full changelog. This measures the text an agent would receive. Token use, subscription limits and disk reads are separate.
 
-**Upgrade an existing project.** From this kit's source run `python -m pip install --upgrade .`. In the approved project root, check `context-handoff auto status`, validate existing completed notes and enable the workflow without reinitializing them. Review the new instructions separately if you already have an agent file. Keep one writer active.
+**Upgrade an existing project using the separate auto workflow.** From this kit's source run `python -m pip install --upgrade .`. In the approved project root, check `context-handoff auto status`, validate existing completed notes and enable the workflow without reinitializing them. Review the new instructions separately if you already have an agent file. Keep one writer active.
 
 ## Manual checkpoints
 

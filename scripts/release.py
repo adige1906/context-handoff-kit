@@ -9,11 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)[1]
 TEMPLATES = (
+    "CODEX.md", "CODEX.tr.md",
     "AGENTS.md", "HANDOFF.md", "QUICKSTART.md", "RESUME.txt", "RESUME.tr.txt",
     "START.tr.txt", "STATE.json", "AUTO.md", "AUTO.tr.md",
 )
 SOURCES = (
     ".gitattributes", ".github/workflows/test.yml", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
+    "handoff_kit/codex.py", "handoff_kit/codex_setup.py", "handoff_kit/codex_mcp.py",
+    "tests/test_codex.py", "examples/codex_replay.py", "docs/CODEX.md",
     "handoff_kit/history.py", "tests/test_history.py",
     "handoff_kit/automation.py", "tests/test_auto.py", "examples/auto_replay.py",
     "LICENSE", "README.md", "README.tr.md", "SECURITY.md", "docs/ECOSYSTEM.md", "docs/FORMAT.md",

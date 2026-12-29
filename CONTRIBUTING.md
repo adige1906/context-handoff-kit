@@ -10,6 +10,8 @@ python -m examples.usage_adapter
 
 After installing this tree with `python -m pip install .`, run `python examples/auto_replay.py` to exercise the installed CLI and simulated hook calls without a model or account.
 
+Also run `python examples/codex_replay.py` in the environment containing the installed source. Check that the two local tools and generated command handlers preserve fresh facts across an interruption. The example simulates the client and never starts a model. Report actual Codex discovery and live turn testing separately.
+
 Keep runtime dependencies at zero. The entry points are `handoff_kit.cli:main` and `python -m handoff_kit`. Use temporary directories for CLI tests. Add a regression test for each fix and keep both READMEs in sync. Include exact commands, OS, interpreter version and observed results in your change description.
 
 Use invented examples only. Never submit real conversations, personal data, credentials or project archives. See [security guidance](SECURITY.md) for sensitive reports.

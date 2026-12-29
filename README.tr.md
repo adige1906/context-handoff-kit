@@ -4,11 +4,29 @@
 
 Uzun bir yazılım sohbetini kapatmadan önce **ne istediğinizi, kodun nerede kaldığını, hangi sürümde hangi testin çalıştığını ve sıradaki adımı** tek bir pakete kaydedin. Yeni sohbete bu paketi ekleyip aşağıdaki devam komutunu yapıştırın.
 
-**0.2.0.dev0 · geliştirme sürümü** · Python 3.10 ve üzeri · çalışma zamanı için harici bağımlılık yok · MIT
+**0.2.0.dev1 · geliştirme sürümü** · Python 3.10 ve üzeri · çalışma zamanı için harici bağımlılık yok · MIT
 
 Siz veya yetki verdiğiniz ajan tek bir JSON taslağı güncellersiniz. Araç bu taslaktan dört Markdown özeti, Türkçe ve İngilizce devam komutları ve bir bütünlük kaydı üretir. Kod sürümünü değiştirdiğinizde eski test sonuçları ayrı görünür. İşlem yereldir. Model eğitimi, kalıcı sohbet belleği veya hesap bağlantısı gerektirmez.
 
 Python kullanmadan başlamak için [taşınabilir şablon kılavuzunu](handoff_kit/templates/QUICKSTART.md) açın. [Örnek veri](examples/demo/STATE.json) ayrı şablon paketinde EXAMPLE.json adını taşır.
+
+## Yerel Codex için bir kez kurun
+
+Bu seçenek **yerel Codex CLI** içindir. Ana ajan açılışta proje talimatlarını alır, güncel notları okur ve önemli gelişmeleri iki yerel araçla bildirir. Kancalar bu özetleri kaydeder. Her sohbette komut yapıştırmanız veya her değişiklikten sonra kayıt almanız gerekmez.
+
+1. Kitin kaynak klasöründe, güvenilir bir Python 3.11+ sanal ortamında `python -m pip install --upgrade .` çalıştırın. Codex’i aynı ortam ile başlatın. Kitin klasörü dışında `python -I -m handoff_kit --version` komutunun çalıştığını doğrulayın.
+2. **Geliştirdiğiniz projenin kök klasörüne geçin.** [Yetki ve kurtarma notlarını](docs/CODEX.md#türkçe) okuyun. Bu projede sonraki yerel Codex oturumları için de ana ajanın arındırılmış proje notlarını okuyup güncellemesine izin veriyorsanız aşağıdaki komutları çalıştırın.
+
+   ```sh
+   context-handoff codex install --name "Okuma sırası" --lang tr
+   codex
+   ```
+
+3. Proje güvenini ve `/hooks` içindeki yedi kancayı inceleyin. Yalnız tanıdığınız tanımları onaylayın. `/mcp` içinde `handoff_kit` göründüğünü kontrol edin. Onaydan sonra Codex’i aynı klasörde yeniden başlatın. Mevcut `AGENTS.md` ve `hooks.json` korunur. Önceden başlatılmış projede `--name` gerekmez. Aşağıdaki ayrı `auto` akışını ayrıca kurmayın.
+
+Normal çalışmaya devam edin. Denetlemek istediğinizde `context-handoff codex status` çalıştırın. `session_start_seen` başlangıcın görüldüğünü, `latest.revision` son tamamlanan kaydı gösterir. Önemli işlerden sonra revizyonun ilerlediğini ve `queued` değerinin `false` olduğunu kontrol edin. `edit_unconfirmed` etkinse yapılan düzenleme için yeni kayıt doğrulanmamıştır. Kaldırmak için `context-handoff codex uninstall` çalıştırıp Codex’i yeniden başlatın.
+
+Codex araç onayı veya değişen kancalar için yeniden güven onayı isteyebilir. Nelerin kaydedileceğini ajan seçer. Kancalar sohbeti okumaz ve eksik kararları uydurmaz. Kit model çağrısı yapmaz. Araç girdileri ile sonuçları aktif modelin bağlamına girebilir. Kurulumdan sonra kitin kaynak klasöründe `python examples/codex_replay.py` ile çevrimdışı örneği deneyin. Örnek, gerçek yerel komutları çalıştırır ve ajanla Codex olaylarını taklit eder.
 
 ## İki oturumu tek komutla deneyin
 
@@ -20,7 +38,7 @@ python examples/replay.py
 
 Örnek program önce aynı başlığı iki kez yazdırır. İlk testin **FAIL** vermesi beklenir. Betik hatayı ilk revizyona kaydeder ve yalnızca ZIP'i boş bir klasöre taşır. Yeni işlem durumu, görevleri, hata kanıtını, belirsizliği ve sıradaki işi geri okur. Betik daha sonra asıl klasörde kodu düzeltir, testi yeniden çalıştırır ve ikinci revizyonu kaydeder. İlk ZIP hâlâ önceki hatayı gösterir. Tüm işlemler geçici dizinlerde yapılır. Gerçek bir model çağrısı yoktur.
 
-## Etkin geliştirme sohbetinde düzenli kayıt
+## Diğer ajanlar ve elle denetim için ayrı seçenek
 
 Bu özellik için **main dalındaki** kaynağı `python -m pip install .` ile kurun. v0.1.0 indirmesi elle kayıt akışını destekler. Aşağıdaki komutları yalnızca yetki verdiğiniz projenin kök dizininde çalıştırın. Zaten bir taslak varsa `init` adımını atlayın.
 
@@ -65,7 +83,7 @@ Yanıtta tarih, sürüm ve kaynağı belirtin. Sonuç boşsa sadece etkin sohbet
 
 Araç bütünlüğü korumak için yerel zinciri her sorguda doğrular. Ajana yalnızca istenen sonuçları gösterir. `python examples/auto_replay.py` tam günlük ile dizin ve bir eşleşmenin UTF-8 çıktı boyutlarını karşılaştırır. Bu ölçüm diskte okunan veriyi, token tüketimini veya abonelik sınırlarındaki kazancı göstermez.
 
-**Mevcut geliştirme klasöründe güncelleme.** Kitin kaynak dizininde `python -m pip install --upgrade .` çalıştırın. İzin verdiğiniz projenin kökünde `context-handoff auto status` ile durumu inceleyin. Tamamlanmış kayıt varsa `context-handoff validate` ile doğrulayın. Yeniden `init` çalıştırmadan akışı etkinleştirin. Mevcut ajan dosyası varsa yeni talimatları ayrıca gözden geçirin. Aynı anda tek yazıcı kullanın.
+**Önceki auto akışını kullanan bir projede güncelleme.** Kitin kaynak dizininde `python -m pip install --upgrade .` çalıştırın. İzin verdiğiniz projenin kökünde `context-handoff auto status` ile durumu inceleyin. Tamamlanmış kayıt varsa `context-handoff validate` ile doğrulayın. Yeniden `init` çalıştırmadan akışı etkinleştirin. Mevcut ajan dosyası varsa yeni talimatları ayrıca gözden geçirin. Aynı anda tek yazıcı kullanın.
 
 ## Elle kayıt
 

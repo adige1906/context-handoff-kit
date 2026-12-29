@@ -54,6 +54,8 @@ Local validation checks the whole history in order and regenerates the views. Ru
 
 ## Automatic checkpoints
 
+For one-time setup with local Codex, see [Codex handoffs](CODEX.md). The following legacy commands remain available independently.
+
 The default workflow remains manual. Run `auto enable` after `init` in one trusted project. It creates a small local `.handoff/AUTO.json` marker. The optional `--agents` flag creates a missing root `AGENTS.md` exclusively. If the file already exists, inspect `auto instructions` and paste the reviewed guidance into the active thread. A new Codex run discovers agent instructions [at startup](https://developers.openai.com/codex/guides/agents-md/). This is guidance to an agent with authorized tool access, with no independent collection process.
 
 ### Record a milestone

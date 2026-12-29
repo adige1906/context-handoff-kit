@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "context-handoff-kit"
-version = "0.2.0.dev0"
+version = "0.2.0.dev1"
 description = "Reviewable, versioned project handoffs for a fresh coding conversation"
 readme = "README.md"
 requires-python = ">=3.10"

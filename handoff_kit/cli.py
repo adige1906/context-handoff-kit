@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from . import __version__, automation, history
+from . import __version__, automation, codex, history
 from .archive import build
 from .budget import evaluate
 from .model import Problem, template
@@ -44,6 +44,7 @@ def parser():
     commands.add_parser("export", help="write a reviewed checkpoint as a deterministic ZIP in .handoff")
     commands.add_parser("log", help="list verified local revisions, even if the draft is incomplete")
     automation.add_commands(commands)
+    codex.add_commands(commands)
     history.add_commands(commands)
     return cli
 
@@ -54,6 +55,8 @@ def _summary(snap):
 
 def run(args):
     command = args.command
+    if command == "codex":
+        return codex.run(args)
     if command == "auto":
         return automation.run(args)
     if command == "start":
@@ -101,6 +104,8 @@ def main():
     args = parser().parse_args()
     try:
         output = run(args)
+        if output is None:  # The MCP server owns stdout.
+            return 0
         if hasattr(sys.stdout, "reconfigure"):
             sys.stdout.reconfigure(encoding="utf-8")
         print(output if isinstance(output, str) else json.dumps(output, ensure_ascii=False))
